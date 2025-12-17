@@ -22,6 +22,5 @@ modules:
         tag:  v0.28.0
         commit: 5527160424c76fba0d8d608af28301e603908db0
     build-commands:
-      - cargo fetch --frozen
       - cargo build --frozen --release
       - install -Dm755 target/release/gitui -t /app/bin
