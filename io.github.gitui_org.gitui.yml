@@ -1,0 +1,27 @@
+app-id: io.github.gitui_org.gitui
+command: gitui
+runtime: org.freedesktop.Sdk
+runtime-version: '25.08'
+sdk: org.freedesktop.Sdk
+sdk-extensions:
+  - org.freedesktop.Sdk.Extension.rust-stable
+finish-args:
+  - --share=network
+  - --filesystem=host
+modules:
+  - name: gitui
+    buildsystem: simple
+    build-options:
+      append-path: /usr/lib/sdk/rust-stable/bin
+      env:
+        CARGO_HOME: /run/build/gitui/cargo
+    sources:
+      - modules/gitui/gitui-cargo-sources.yml
+      - type: git
+        url: https://github.com/gitui-org/gitui
+        tag:  v0.28.0
+        commit: 5527160424c76fba0d8d608af28301e603908db0
+    build-commands:
+      - cargo fetch --frozen
+      - cargo build --frozen --release
+      - install -Dm755 target/release/gitui -t /app/bin
