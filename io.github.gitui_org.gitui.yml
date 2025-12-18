@@ -20,8 +20,10 @@ modules:
       - modules/gitui/gitui-cargo-sources.yml
       - type: git
         url: https://github.com/gitui-org/gitui
-        tag:  v0.28.0
+        tag: v0.28.0
         commit: 5527160424c76fba0d8d608af28301e603908db0
+        x-checker-data:
+          type: git
     build-commands:
       - cargo build --frozen --release
       - install -Dm755 target/release/gitui -t /app/bin
