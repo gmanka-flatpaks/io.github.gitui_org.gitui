@@ -8,7 +8,7 @@ sdk-extensions:
 finish-args:
   - --socket=ssh-auth # ssh authorisation for git
   - --share=network   # cloning repos from internet
-  - --filesystem=host # access to git repos in user's home directory
+  - --filesystem=home # access to git repos in user's home directory
 modules:
   - name: gitui
     buildsystem: simple
