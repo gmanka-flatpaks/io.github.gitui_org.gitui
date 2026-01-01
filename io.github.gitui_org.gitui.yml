@@ -16,6 +16,7 @@ modules:
       append-path: /usr/lib/sdk/rust-stable/bin
       env:
         CARGO_HOME: /run/build/gitui/cargo
+        CARGO_TARGET_AARCH64_UNKNOWN_LINUX_GNU_LINKER: cc
     sources:
       - modules/gitui/gitui-cargo-sources.yml
       - type: git
